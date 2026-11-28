@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Gaming - Pro Gaming Store & Community</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="navbar">
+            <div class="logo" onclick="switchPage('home')">
+                <i class="fa-solid fa-gamepad"></i> Nexus Gaming
+            </div>
+            <ul class="nav-links">
+                <li><a class="nav-link active" onclick="switchPage('home')">Home</a></li>
+                <li><a class="nav-link" onclick="switchPage('library')">Library</a></li>
+                <li><a class="nav-link" onclick="switchPage('wishlist')">Wishlist</a></li>
+                <li><a class="nav-link" onclick="switchPage('community')">Community</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggle" title="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="icon-btn" onclick="switchPage('cart')" title="Shopping Cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+                <button class="auth-btn" id="authBtn" onclick="openAuthModal()">Sign In</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Pages (6 Pages Total) -->
+    <main>
+
+        <!-- PAGE 1: HOME -->
+        <div id="home-page" class="page active">
+            <div class="hero">
+                <h1>Next-Gen Gaming Experience</h1>
+                <p>Discover, buy and play over 20+ blockbuster titles with stunning graphics and exclusive discounts.</p>
+                <button class="btn-primary" onclick="switchPage('library')">Explore Library</button>
+            </div>
+
+            <div class="section-title"><i class="fa-solid fa-fire text-danger" style="color:var(--danger);"></i> Featured Games</div>
+            <div class="games-grid" id="featuredGrid"></div>
+
+            <div class="section-title"><i class="fa-solid fa-clock text-primary" style="color:var(--primary);"></i> Latest Releases</div>
+            <div class="games-grid" id="latestGrid"></div>
+        </div>
+
+        <!-- PAGE 2: GAMES LIBRARY -->
+        <div id="library-page" class="page">
+            <div class="filter-bar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search games by title..." oninput="filterGames()">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <div class="filter-selects">
+                    <select id="categoryFilter" onchange="filterGames()">
+                        <option value="all">All Categories</option>
+                        <option value="Action">Action</option>
+                        <option value="Adventure">Adventure</option>
+                        <option value="Racing">Racing</option>
+                        <option value="Sports">Sports</option>
+                        <option value="RPG">RPG</option>
+                    </select>
+                    <select id="sortSelect" onchange="filterGames()">
+                        <option value="default">Default Sort</option>
+                        <option value="low-price">Price: Low to High</option>
+                        <option value="high-price">Price: High to Low</option>
+                        <option value="rating">Highest Rating</option>
+                    </select>
+                </div>
+            </div>
+            <div class="games-grid" id="libraryGrid"></div>
+        </div>
+
+        <!-- PAGE 3: GAME DETAILS -->
+        <div id="details-page" class="page">
+            <div id="gameDetailsContent"></div>
+        </div>
+
+        <!-- PAGE 4: SHOPPING CART -->
+        <div id="cart-page" class="page">
+            <div class="section-title">Shopping Cart</div>
+            <div class="cart-layout">
+                <div class="cart-items-list" id="cartItemsList"></div>
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="cartSubtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Discount:</span>
+                        <span style="color: var(--success);">$0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total Amount:</span>
+                        <span id="cartTotal">$0.00</span>
+                    </div>
+                    <button class="btn-primary" style="width: 100%; margin-top: 15px;" onclick="checkout()">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 5: WISHLIST -->
+        <div id="wishlist-page" class="page">
+            <div class="section-title">My Wishlist</div>
+            <div class="games-grid" id="wishlistGrid"></div>
+        </div>
+
+        <!-- PAGE 6: COMMUNITY & REVIEWS -->
+        <div id="community-page" class="page">
+            <div class="section-title">Gamers Community & Reviews</div>
+            <div class="community-container">
+                <div class="post-form-card">
+                    <h3 style="margin-bottom: 15px; font-size: 20px;">Share Your Review</h3>
+                    <div class="form-group">
+                        <label>Your Review / Feedback</label>
+                        <textarea id="reviewInput" placeholder="Write your thoughts about your favorite games..."></textarea>
+                    </div>
+                    <button class="btn-primary" style="width: 100%;" onclick="submitReview()">Post Review</button>
+                </div>
+                <div class="community-feed">
+                    <h3 style="margin-bottom: 15px; font-size: 20px;">Community Feed</h3>
+                    <div id="reviewsList"></div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Auth Modal -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeAuthModal()"><i class="fa-solid fa-xmark"></i></button>
+            <h3 id="modalTitle">Sign In</h3>
+            <div class="form-group">
+                <label>Username or Email</label>
+                <input type="text" id="usernameInput" placeholder="Enter your username...">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="passwordInput" placeholder="••••••••">
+            </div>
+            <button class="btn-primary" style="width: 100%;" onclick="handleAuth()">Continue</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast">Operation successful</div>
+
+    <!-- JavaScript Application Logic -->
+    <script src="script.js" defer></script>
+</body>
+</html>
